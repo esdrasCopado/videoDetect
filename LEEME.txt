@@ -1,0 +1,25 @@
+VideoDetect 0.2.2 — extensión experimental para Chrome y Edge
+
+QUÉ HACE
+- Detecta enlaces directos a archivos MP4, WebM, MOV, OGV, MKV, AVI y TS en la pestaña actual.
+- Permite iniciar la descarga con el administrador integrado del navegador.
+- Revisa enlaces, reproductores y recursos cargados en los marcos de la pestaña; identifica HLS (.m3u8) y DASH (.mpd).
+- Descarga HLS bajo demanda con selector de calidad y audio, rangos de bytes, cuatro peticiones simultáneas y cancelación. El límite combinado es de 1.5 GB (1 500 000 000 bytes) y 12 000 recursos.
+- Los videos HLS se ensamblan localmente en MP4, incluso cuando el audio seleccionado viene por separado o los segmentos originales son TS. Solo audio conserva su formato compatible. DASH, transmisiones en vivo y cifrado se identifican pero no se descargan.
+- Motor de ensamblado incluido: Mediabunny 1.66.5, MPL-2.0. Código fuente de esta versión: https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.5.tgz. Licencia en vendor/mediabunny/LICENSE.
+- No puede descargar contenido protegido con DRM ni saltarse controles de acceso.
+
+INSTALACIÓN EN CHROME O EDGE
+1. Descomprime VideoDetect.zip en una carpeta fija de tu PC.
+2. Abre chrome://extensions o edge://extensions.
+3. Activa “Modo de desarrollador”.
+4. Pulsa “Cargar descomprimida” y selecciona la carpeta VideoDetect.
+5. Abre una página con un video, reprodúcelo unos segundos y pulsa el icono de VideoDetect.
+
+NOTAS
+- Para detectar también reproductores incrustados y servidores de video de otros dominios, pulsa «Activar detección en todos los sitios», acepta el permiso y recarga la página del video. Si prefieres autorizar dominios individuales, la descarga HLS espera tu permiso antes de empezar a leer los segmentos de otro servidor.
+- Al cerrar el navegador, HLS conserva en disco las partes completas. Al iniciarlo de nuevo intenta recuperar las pendientes con la calidad y el audio elegidos. La fuente debe seguir disponible y debe haber suficiente espacio local. Al completar o cancelar, elimina la copia temporal.
+- En algunos sitios primero hay que reproducir el video para que el navegador cargue el enlace.
+- Los videos servidos como blob y las listas HLS cifradas no se descargan. No evade DRM ni controles de acceso.
+- La inspección se inicia desde la pestaña activa. Puedes conceder acceso persistente a un sitio desde el popup. Si la descarga necesita acceso a otro dominio, el descargador permite autorizar ese dominio. Puedes retirar estos permisos desde la configuración de la extensión.
+- Usa la extensión solo para contenido que tienes permiso de guardar y respeta las condiciones del sitio.

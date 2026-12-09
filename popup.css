@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light dark; --bg: #fafbf9; --ink: #182521; --muted: #52635d; --line: #d9e1dc; --accent: #12644a; --soft: #edf3ef; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17201d; --ink:#ebf4ef; --muted:#afc1b7; --line:#36453e; --accent:#237655; --soft:#24322b; } }
+body { width:380px; min-height:140px; max-height:590px; overflow-y:auto; margin:0; background:var(--bg); color:var(--ink); font:13px/1.45 "Segoe UI",sans-serif; }
+header,.toolbar,.actions { display:flex; align-items:center; gap:8px; }
+header { padding:16px 16px 10px; }
+.mark { display:grid; place-items:center; width:30px; height:30px; border-radius:8px; background:var(--accent); color:white; }
+h1 { margin:0; font-size:16px; } header p,.kind,.notice,.hint,footer { margin:1px 0; color:var(--muted); font-size:11px; }
+.toolbar { justify-content:space-between; margin:0 16px 8px; }
+button,select { font:inherit; border:1px solid var(--line); border-radius:6px; padding:4px 8px; color:var(--ink); background:var(--bg); }
+button { cursor:pointer; } button:disabled { opacity:.55; cursor:default; } :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.actions button:first-child:not(:disabled),#start { color:white; background:var(--accent); border-color:transparent; }
+#permit { margin:0 16px 8px; }
+main { padding:0 16px; } .item { display:grid; grid-template-columns:84px minmax(0,1fr); gap:5px 10px; align-items:center; padding:10px 0; border-top:1px solid var(--line); }
+.cover { position:relative; grid-row:span 2; display:grid; place-items:center; background:var(--soft); color:var(--muted); border-radius:6px; aspect-ratio:16/10; overflow:hidden; font-size:10px; }
+.cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; } .name,#metadata { font-weight:600; } .info,#job { overflow-wrap:anywhere; }
+.actions { gap:5px; } .actions button { font-size:11px; }
+#job { margin:6px 12px 10px; padding:10px 12px; background:var(--soft); border-radius:8px; }
+#job p { margin:4px 0; } #job select { max-width:100%; } #job progress { width:100%; height:6px; accent-color:var(--accent); }
+#job h2 { font-size:14px; } #detail,#report { white-space:pre-wrap; } #report { max-height:140px; overflow:auto; }
+.empty,footer { padding:10px 0; } footer { margin:0 16px; border-top:1px solid var(--line); }
+.actions { flex-wrap: wrap; }

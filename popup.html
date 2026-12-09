@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VideoDetect</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><div class="mark">▶</div><div><h1>VideoDetect <small id="version"></small></h1><p id="status">Buscando videos en esta página…</p></div></header>
+  <div class="toolbar"><label>Formato <select id="filter"><option value="">Todos</option><option value="video">Video</option><option value="hls">HLS</option><option value="dash">DASH</option></select></label>
+    <button id="refresh" type="button">Actualizar</button></div>
+  <button id="permit" type="button" hidden>Permitir detección de red en este sitio</button>
+  <button id="allSites" type="button" hidden>Activar detección en todos los sitios</button>
+  <div id="frame-access"></div>
+  <section id="job" hidden aria-label="Descarga HLS"></section>
+  <main id="results" aria-live="polite"></main>
+  <footer></footer>
+  <script src="media-type.js"></script>
+  <script src="video-title.js"></script>
+  <script src="job-view.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

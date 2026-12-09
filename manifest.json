@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "VideoDetect",
+  "version": "0.2.2",
+  "description": "Detecta videos directos reproducidos en la pestaña actual y permite guardarlos.",
+  "permissions": ["activeTab", "downloads", "scripting", "webRequest", "storage", "offscreen"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "VideoDetect",
+    "default_popup": "popup.html"
+  },
+  "background": { "service_worker": "background.js" }
+}
